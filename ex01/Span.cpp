@@ -45,6 +45,10 @@ void	Span::addNumber(int i) {
 		throw std::range_error("can't add more elements to Span");
 	_data.push_back(i);
 }
+
+void	Span::addNumber(iterator begin, iterator end) {
+	for (iterator it = begin; it != end; it++) addNumber(*it);
+}
 unsigned int		Span::len() const { return this->_data.size(); }
 unsigned int		Span::size() const { return this->_size; }
 std::vector<int>&	Span::data() { return this->_data; }

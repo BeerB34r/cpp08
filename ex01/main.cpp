@@ -28,16 +28,22 @@
 #include "Span.hpp"
 #include <cmath>
 #include <iostream>
+#include <random>
 
 int	main() {
-	Span	sp(std::pow(10, 6));
+	std::random_device	rand_device;
+	std::mt19937		twister(rand_device());
+	std::uniform_int_distribution<std::mt19937::result_type>	dist(1, std::pow(10, 7));
+	Span				sp(std::pow(10, 6));
+	std::vector<int>	vec;
 
 	try {
 		for (unsigned int i = 0; i < sp.size(); i++)
-			sp.addNumber(i);
+			vec.push_back(dist(twister));
 	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
+	sp.addNumber(vec.begin(), vec.end());
 
 	std::cout << "len: " << sp.len() << ", size: " << sp.size() << std::endl;
 	std::cout << "longest span: " << sp.longestSpan() << std::endl;

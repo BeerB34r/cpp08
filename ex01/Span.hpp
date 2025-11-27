@@ -36,7 +36,9 @@ public:
 	Span&	operator =(const Span&) = delete;
 	virtual	~Span();
 
+	using iterator = typename std::vector<int>::iterator;
 	void				addNumber(int);
+	void				addNumber(iterator begin, iterator end);
 	unsigned int		len() const;
 	unsigned int		size() const;
 	std::vector<int>&	data();
@@ -44,7 +46,6 @@ public:
 	int					shortestSpan() const;
 	int					longestSpan() const;
 private:
-	using iterator = typename std::vector<int>::iterator;
 	unsigned int		_size = 0;
 	std::vector<int>	_data;
 protected:
