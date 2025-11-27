@@ -43,8 +43,8 @@ public:
 	unsigned int		size() const;
 	std::vector<int>&	data();
 
-	int					shortestSpan() const;
-	int					longestSpan() const;
+	int					shortestSpan();
+	int					longestSpan();
 private:
 	unsigned int		_size = 0;
 	std::vector<int>	_data;

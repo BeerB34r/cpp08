@@ -36,9 +36,7 @@ Span::Span(unsigned int N) : _size(N), _data(N) {
 	_data.erase(_data.begin(), _data.end());
 }
 
-Span::~Span() {
-	std::clog << "default Span destructor called" << std::endl;
-}
+Span::~Span() { std::clog << "default Span destructor called" << std::endl; }
 
 void	Span::addNumber(int i) {
 	if (_data.size() >= _size)
@@ -47,31 +45,29 @@ void	Span::addNumber(int i) {
 }
 
 void	Span::addNumber(iterator begin, iterator end) {
-	for (iterator it = begin; it != end; it++) addNumber(*it);
+	std::for_each(begin, end, [this](int i){ addNumber(i);});
 }
 unsigned int		Span::len() const { return this->_data.size(); }
 unsigned int		Span::size() const { return this->_size; }
 std::vector<int>&	Span::data() { return this->_data; }
 
-int	Span::longestSpan() const {
+int	Span::longestSpan() {
 
 	if (_data.size() < 2)
 		throw std::runtime_error("can't find span in Span.len() <= 1");
-	auto pair = std::minmax_element(_data.begin(), _data.end());
+	auto [b,a] = std::minmax_element(_data.begin(), _data.end());
 
-	return (*pair.second - *pair.first);
+	return (*a - *b);
 }
 
-// dijkstra's?
-int	Span::shortestSpan() const {
+int	Span::shortestSpan() {
 	if (_data.size() < 2)
 		throw std::runtime_error("can't find span in Span.len() <= 1");
+	if (!std::is_sorted(_data.begin(), _data.end()))
+		std::sort(_data.begin(), _data.end());
 
 	int	current_shortest = std::numeric_limits<int>::max();
-	std::vector<int> internal = _data;
-
-	std::sort(internal.begin(), internal.end());
-	for (auto it = internal.begin() + 1; it != internal.end(); it++)
+	for (auto it = _data.begin() + 1; it != _data.end() && current_shortest > 0; it++)
 		current_shortest = std::min(current_shortest, *it - *(it - 1));
 	return (current_shortest);
 }
